@@ -1,4 +1,3 @@
-Welcome to the CelLuAPI Wiki!
 On this page we will show you basic usage of this API.
 
 Every mod needs in the file at the end of the file where the mod is loaded from it needs to return a table. That table needs a few properties. It needs a init property, and a update porperty. They have to be functions. There are also more properties it can have to make your mod do more things, but we will get on them later.
