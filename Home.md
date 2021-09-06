@@ -1,3 +1,3 @@
 Welcome to the CelLuAPI Wiki!
 
-The next page will show you the basic API usage.
+Basic API usage: https://github.com/IonutParau/celluapi/wiki/Basic-API-Usage
