@@ -2,6 +2,8 @@ These functions are meant to help your mods do basic stuff. At the end, I also s
 
 The helper functions and what they do:
 
+- CopyTable, this one takes a table and copies it. The reason this is useful is because, in Lua tables are pointers. And thus we can't copy them by setting a variable equal to them. Instead, this function creates a new table with copied properties. It works, even with tables in tables. This one is the main thing used in the mod GridTab.
+
 - calculateCellPosition, this one takes the x and y in pixel coordonates and returns a tabe with 2 properties, x and y, in cell coordonates. So the coordonates of a cell that would be rendered there.
 
 - setCell, this one takes in 3 obligatory arguments: the x, the y, the id, and 2 optional ones: rotation and lastvars. This one is meant to help you override parts of a cell, like the id to transform it into a different cells, its rotation (tho we do have rotateCell for that), lastvars which contains its last state for the game to smoothly animate the change in position and rotation.
@@ -23,4 +25,4 @@ The helper functions and what they do:
 - addCell. This one is explained in the first page of basic API usage.
 
 Now the fun fact:
-You can override all functions in CelLuAPI, even the ones of the game, and even the ones of the API.
+You can override all functions in CelLuAPI, even the ones of the game, and even the ones of the API. This fact is used in BetterChunks to allow for chunks of any sizes. Its also used in Celodium to change how rendering works. And in ApX its used to add new API features.
