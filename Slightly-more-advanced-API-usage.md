@@ -3,9 +3,11 @@ Here is some thigns that the average mod might never use or use very little of.
 So, here are some cool functions your mod can use in the return table to create some cool effects:
 
 #onPlace
+
 This function is called when a user places a cell. It gets the id of the cell that was pressed, the x it was placed on, the y it was placed on, a table containing the properties of the cell before it, and the initial at that position before it (as mods might be interested in what was there saved in the initial before it was overwritten as onPlace is called after the cell is overwritten and the cell in initial is overwritten)
 
 #customdraw
+
 This method from your mod is called after all rendering is done. It can render on top of EVERYTHING.
 
 #onCellDraw
