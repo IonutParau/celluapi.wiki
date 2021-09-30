@@ -24,7 +24,7 @@ But, maybe the built-in signaling is too difficult? Well, there is the Synapse m
 
 ### The Synapse API
 
-This documentation is based off of Synapse 0.1, so it may be a bit behind.
+This documentation is based off of Synapse 0.2, at the time of writing this the latest version of the **mod**.
 
 Synapse is not that similar to the built-in signaling API, but it is still pretty intuitive.
 
@@ -37,6 +37,7 @@ The functions are:
 - createMessageBlock
 - isListener
 - connect
+- getCachedConnection
 
 **Synapse.addListener**
 
@@ -64,4 +65,14 @@ It takes 1 argument, the id, and returns if there is a listener with that id. No
 
 It takes 2 arguments, the listener connecting and the listener to connect to.
 
-It returns a object, that object has 4 properties, connector (the id of the listener connecting to some other listener), connected (the id of the listener its connected to), signal (function that gets one property, the message, and sends it to the connected listener. The listener that is connecting is also gonna get the response, and this function also returns the response of the listener.), and then signalVanilla (uses vanilla sendSignal)
+It returns a table representing the connection and a number representing the id of the connection. That table's main properties are signal, signalVanilla and dispose.
+
+The _signal_ function is a function that signals the other listener. It also returns the response of the other listener. This makes it very similar to REST APIs, if you have worked with them.
+
+The _signalVanilla_ function is a function that uses the built-in signaling API to signal the mod of the same name as the connected.
+
+The _dispose_ function is pretty interesting. All connections are cached, and if you have their ID you can get the connection uses **Synapse.getCachedConnection**. The _dispose_ function removes it from the connections table, but doesn't neccesarily make the connection unusable. This could be done to avoid other mods from getting the connection and messing with it, to keep the connection an internal thing.
+
+**Synapse.getCachedConnection**
+
+It takes the id of the connection and returns the connection with that ID. Returns nil if there is none.
