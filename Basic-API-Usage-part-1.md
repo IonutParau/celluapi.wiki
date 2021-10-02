@@ -1,13 +1,55 @@
-On this page we will show you basic usage of this API.
+# Making the mod loadable
 
-Every mod needs in the file at the end of the file where the mod is loaded from it needs to return a table. That table needs a few properties. It needs a init property, and a update porperty. They have to be functions. There are also more properties it can have to make your mod do more things, but we will get on them later.
+The built-in mod loader looks for mods wit htheir names in mods.txt (the names of their files without the file extension) unless auto_detect_mods is true. So make sure your mod's main file name is in mods.txt (in a seperate line from everything else) otherwise the mod loader will think there is no mod to laod.
 
-init and update need to be functions. init should have no parameters, as it gets none. init is called when the mod is first initialised, and typically it is the function that adds the cells. update is called for every modded cell from any mod that is updated. update should have 4 parameters, the cell id, the cell's x coordonate, the cell's y coordonate and the cell's rotation.
+# Making the mod do stuff.
 
-Keep in mind: All CelLua functions can be accessed by the mod and many variables can also be accessed and used normally.
+For the mod's private functions and properties to be used globally, we have 2 things. The return table, where the file at the end returns a table containing those properties, tho you can also use ModBinder.
 
-Now, to add cells, you have to use addCell. addCell has a few arguments. addCell has, as arguments that need to be specified, the cell's label used to identify it better by other mods, the cell's texture file name, the function that defines if it can be pushed, a optional string that is its type of modded cell (like "mover", "enemy", "trash", "normal", "diverger" etc.), a optional boolean that defines if it is invisible (invisible cells do not appear in the user's cell bar)
+Example for return table.
+```lua
+-- Code of mod above
 
-For type diverger, more complicated things need to be done. This is addressed in other parts of the WiKi.
+return {
+  init=myInitFunction,
+  update=myUpdateFunction,
+  etc.
+  etc.
+}
+```
 
-The function that defines if the cell can be pushed has a few arguments. They are: its x, its y, its rotation, the pushers x, the pushers y, the pushers rotation, and what type of pushing is happening. The types of pushing are: "push" for standard pushing with PushCell, "mirror" which means a mirror is moving this cell, "pull" which means it is moved by PullCell, "gear" which means a gear is moving it.
+Exmaple for ModBinder (requires at least v0.1.0.0 of CelLuAPI)
+```lua
+-- Code of mod above
+
+local binding = ModBinder.bindMod("myCoolModName")
+
+binding.bindFunction("init", myInitFunction).bindFunction("update", myUpdateFunction) etc. etc.
+```
+
+So now that we know how to tell the mod loader what our functions are, we can just make those functions use code.
+
+That code can update the cell. A example of it is this, which checks if the cell has some ID stored in a variable and if it is mover it like a mover.
+
+```lua
+-- The function gets as parameters the id of the cell that is updated, the x, the y and the direction.
+function myUpdateFunction(id, x, y, direction)
+  if id == myCoolCellID then
+    DoMover(x, y, direction)
+  end
+end
+```
+
+Ok, this is cool! But.... how do we actually create the cell? Well, in the init function we can just use addCell!
+```lua
+--Remember, our init function is equal to this function. That is why its not called init.
+function myInitFunction()
+  addCell("my cool cell label", "my cool textures path", function() return true end, "normal")
+end
+```
+
+Yay, we have a texture with the label and the texture... but... wait, what is that function and normal for?
+
+The short of it is that the function determines if the cell can be pushed, and the normal is the cell type.
+
+We go in more detail on them in the 2nd part of the Basic API Usage.
