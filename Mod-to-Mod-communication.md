@@ -24,7 +24,7 @@ But, maybe the built-in signaling is too difficult? Well, there is the Synapse m
 
 ### The Synapse API
 
-This documentation is based off of Synapse 0.2, at the time of writing this the latest version of the **mod**.
+This documentation is based off of the latest version of Synapse, the one that was added as a built in version into the API.
 
 Synapse is not that similar to the built-in signaling API, but it is still pretty intuitive.
 
