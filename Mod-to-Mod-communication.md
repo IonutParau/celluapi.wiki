@@ -43,7 +43,7 @@ The functions are:
 
 It takes 2 arguments, the id and a callback function.
 
-The callback function gets one parameter, the message sent. It can also return a response.
+The callback function gets two parameters: the message sent and the type of message sent. It can also return a response.
 
 **Synapse.removeListener**
 
@@ -63,7 +63,9 @@ It takes 1 argument, the id, and returns if there is a listener with that id. No
 
 **Synapse.connect**
 
-It takes 2 arguments, the listener connecting and the listener to connect to.
+It takes 2 arguments, the listener connecting and the listener to connect to. It also has a optional argument, the connection data, to help the listener you are connecting to understand the connection better.
+
+If there is a Synapse listener to connect to, it notifies it about a "connection-start" event, where the message is the connector, tho it also gets in this case a 3rd argument passed in, the connection data, that is passed through the **Synapse.connect** function. The listener you are connecting to can return false as its response to signify that the connection has been cancelled. If the connection is cancelled, **Synapse.connect** is going to return nil as the connection and nil as the connection ID.
 
 It returns a table representing the connection and a number representing the id of the connection. That table's main properties are signal, signalVanilla and dispose.
 
