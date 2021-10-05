@@ -18,7 +18,7 @@ You can make a function global or a variable global and mods can use that functi
 
 CelLuAPI has a way for mod-to-mod communcation that is pretty simple. Mods, in their return table, can put a property called onModSignalRecieved which is a function that gets 2 parameters, the signal sender (aka where the signal claims it was from) and the signal itself (the data sent).
 
-You can also send one using sendSignal(whereItCameFrom, whereItMustGo, theSignalData) or broadcastSignal(whereItCameFrom, theSignalData). boradcastSignal sends it to all mods btw.
+You can also send one using sendSignal(whereItCameFrom, whereItMustGo, theSignalData) or broadcastSignal(whereItCameFrom, theSignalData). broadcastSignal sends it to all mods btw.
 
 But, maybe the built-in signaling is too difficult? Well, there is the Synapse mod that adds a new signaling API. It may become a part of CelLuAPI, tho that is not quite confirmed.
 
