@@ -20,7 +20,7 @@ CelLuAPI has a way for mod-to-mod communcation that is pretty simple. Mods, in t
 
 You can also send one using sendSignal(whereItCameFrom, whereItMustGo, theSignalData) or broadcastSignal(whereItCameFrom, theSignalData). broadcastSignal sends it to all mods btw.
 
-But, maybe the built-in signaling is too difficult? Well, there is the Synapse mod that adds a new signaling API. It may become a part of CelLuAPI, tho that is not quite confirmed.
+But, maybe the built-in signaling is too difficult? Well, there is the Synapse API that is an improvement of the signalling API. It is a part of CelLuAPI, its in the `libs` folder.
 
 ### The Synapse API
 
