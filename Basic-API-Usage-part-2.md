@@ -1,14 +1,65 @@
-Now that we have added our own custom cells, we obviously need to make it do something!
+# Wait, what?
 
-So, we have a function for update, but what other functions can our mod use and what are they used for and how?
+"I didn't quite understand what the function in the parameters of addCell was for, and what the type thing after the function was!" - Probably you
 
-First, lets talk a bit more about update. Update is called when a modded cell from any mod is updated. The update order is the order they were added in.
+Don't worry, I will explain.
 
-Update has 4 parameters, the cell ID of the updated cell, the cells x coordonate, the cells y coordonate, the rotation of the cell. If you prefer using the labels of your cells instead of storing their IDs in variables (addCell returns a number that is the cell ID), you can store the label in a variable by setting it to the result of another built-in function, getCellLabelById. All it needs is the ID of the cell. You can also use getCellLabel which just needs the x and y and gives you the label of the cell at that position.
+# The pushability callback
 
-Now, more on other functions.
-onEnemyDies - This function which you return in the return table (the table you return containing the functions of the mod) is called when a modded enemy from any mod dies (by dies we mean something fell into it and it obviously disappeared). It gets 6 arguments. The id of the modded enemy, the x of it, the y of it, a table containing all the properties of the cell that fell in, the x of what fell in, the y of what fell in. (The coordonates of what fell in are the ones it came from.)
-onTrashEats - This function gets the same arguments as onEnemyDies, but it is called when a modded trash cell eats something.
-tick - Called every in-game tick before all cells update, it has no arguments.
+The function in addCell, as I said, was for determining if the cell can be pushed.
 
-Modded enemies and modded trash cells can be made by simply putting the type of the cell in addCell to say "enemy" for the enemy and "trash" for the trash cell.
+It is called the pushability callback.
+
+If the function returns true, the cell is marked as pushable.
+
+The function is called every time a cell tries to push it with PushCell, DoDriller, UpdateMirrors, UpdateGears and PullCell.
+
+### What is the information the pushability callback gets?
+
+It should have 7 parameters. Those parameters are:
+- The x coordonate of our modded cell.
+- The y coordonate of our modded cell.
+- The rotation of our modded cell.
+- The x coordonate of the cell pushing us.
+- The y coordonate of the cell pushing us.
+- The direction of the cell pushing us.
+- The type of push that is happening.
+
+### The type of push.... what?
+
+The types of push that can happen (in a normal environment) are:
+- "push" for when the cell is pushed by PushCell
+- "pull" for when the cell is pulled by PullCell
+- "gear" for when the cell is moved by a gear
+- "mirror" for when the cell is moved by a mirror
+- "drill" for when the cell is moved by a drill.
+
+If the function returns false or nil then it will not be moved.
+
+# What is the type thing for?
+
+The "type thing" is the 4th parameter passed in addCell. It is optional.
+
+The types help CelLuAPI understand what features your cells need.
+
+The types:
+- "normal", the default one. It just means the cell has nothing special.
+- "mover", its a mover! It is made for implementation of biases. Despite the name, it can also be used for things that use PullCell instead of PushCell.
+- "enemy". It means this cell should be like a normal enemy, and trigger the onEnemyDies callback for all mods.
+- "trash". It means this cell should be like a normal trash cell, and trigger the onTrashEats callback for all mods.
+- "diverger". It means this cell should be like a diverger, with its own diverger binding.
+
+### How do I give my epic cell a cool diverger binding?
+
+First, the cell needs ot be of type "diverger". Second, you have to call the function `bindDivergerFunction`.
+
+Example:
+```lua
+bindDivergerFunction(myCoolCellsID, myCoolCellsDivergerFunction)
+```
+
+Ok, but what should the function be?
+
+The function gets two parameters, the x coordonate of the diverger, the y coordonate of the diverger, and the direction the cells are coming from.
+
+You can use that information to return a new direction the cells should be going through, and thus **diverge** the path. If the function returns nil, the diverger acts like a push cell.
