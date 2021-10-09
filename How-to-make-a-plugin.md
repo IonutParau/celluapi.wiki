@@ -84,3 +84,18 @@ Here are the vanilla ones:
 - "mouse-scroll", called whenever the mouse is scrolled. Gets x and y.
 
 As you can see, plugins get less data then mods. That is because mods are about the cells, while plugins are about the API.
+
+### Custom plugin bindings.
+
+Let's say you want your mod to talk to a plugin for some reason. Well then, you can make your own custom plugin binding system!
+
+All you need to do is use `RunPluginBinding()`
+
+Example:
+```lua
+-- Something happened that we need to send to our plugins, so lets notify them with our own plugin binding!
+
+RunPluginBinding("cool indentifier", coolArgument1, coolArgument2, coolArgument3, etc, etc, etc)
+```
+
+Due to how RunPluginBinding works, any parameter after the identifier is gonna get fed as a parameter into that function.
