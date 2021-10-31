@@ -38,7 +38,7 @@ If the function returns false or nil then it will not be moved.
 
 # What is the type thing for?
 
-The "type thing" is the 4th parameter passed in addCell. It is optional.
+The "type thing" is the `type` property in our options table. It is optional, it defaults to "normal".
 
 The types help CelLuAPI understand what features your cells need.
 
