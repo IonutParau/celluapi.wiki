@@ -1,6 +1,6 @@
 # Wait, what?
 
-"I didn't quite understand what the function in the parameters of addCell was for, and what the type thing after the function was!" - Probably you
+"I didn't quite understand what the pushability callback does!" - Probably you
 
 Don't worry, I will explain.
 
