@@ -58,7 +58,7 @@ So, let's add a cell of type mover that we pushed spreads like a fungal because.
 ```lua
 local fungalMoverID = 0
 
-function fungalMoverPushability(x, y, direction, pusherID, pusherX, pusherY, pusherRotation)
+function fungalMoverPushability(x, y, direction, pusherX, pusherY, pusherRotation, pushType)
   -- On the cell grid, it starts with the y and then the x.
   cells[pusherY][pusherX].ctype = fungalMoverID
   return true -- We return true to show we do want to be pushed
