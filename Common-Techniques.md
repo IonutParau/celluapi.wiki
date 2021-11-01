@@ -70,9 +70,44 @@ end
 # ListOrder manipulation
 Originated from: NO Mod
 
-Modfies the variable `listorder` which is responsible for the order cells are presented. This can be done to hide or show cells.
+Modifies the variable `listorder` which is responsible for the order cells are presented. This can be done to hide or show cells.
 
 Example:
 ```lua
 listorder = {1, 13, 27} -- Makes it only show the mover, puller and advancer
+```
+
+# Resource Manipulation
+Originated from: Texturer
+
+Modifies the game's resource variables to change what the game thinks it should load.
+This can be done by modifying `tex`, `texsize` and `audiocache` tables.
+
+```lua
+local betterMover = love.graphics.newImage("myMod/betterMover.png")
+
+tex[1] = betterMover -- Changes the texture of the cell of ID equal to 1 (aka the mover) into a new image.
+
+texsize[1] = {
+  w = betterMover:getWidth(),
+  h = betterMover:getWidth(),
+  w2 = betterMover:getWidth()/2,
+  h2 = betterMover:getWidth()/2,
+} -- Also, we can't forget telling the game the dimensions in a more optimized way
+```
+
+# Information Processing
+Originated from: B-Mod
+
+**Information Processing** is where data is carried in some cells and processed by other cells. In B-Mod, this technique was presented in the form of `electricity`. M-Mod also has something like this in the form of `Number Logic`.
+
+Example:
+```lua
+-- In carrier
+cells[y][x].information = 3
+
+-- In processor
+if theInformationFromThatCell == 3 then
+  DoMover(x, y, direction) -- Act like a normal mover if the information from that cell is 3
+end
 ```
