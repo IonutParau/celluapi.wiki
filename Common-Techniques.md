@@ -68,7 +68,7 @@ end
 ```
 
 # ListOrder manipulation
-Originated from: **???**
+Originated from: NO Mod
 
 Modfies the variable `listorder` which is responsible for the order cells are presented. This can be done to hide or show cells.
 
