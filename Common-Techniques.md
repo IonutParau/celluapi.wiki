@@ -66,3 +66,12 @@ if cells[y][x].coolData == "Must have red dot" then
    love.graphics.draw(redDotImage, screenPosition.x, screenPosition.y, zoom/redDotImage:getWidth(), zoom/redDotImage:getHeight(), redDotImage:getWidth()/2, redDotImage:getHeight()/2)
 end
 ```
+
+# ListOrder manipulation
+Originated from: **???**
+Modfies the variable `listorder` which is responsible for the order cells are presented. This can be done to hide or show cells.
+
+Example:
+```lua
+listorder = {1, 13, 27} -- Makes it only show the mover, puller and advancer
+```
