@@ -69,6 +69,7 @@ end
 
 # ListOrder manipulation
 Originated from: **???**
+
 Modfies the variable `listorder` which is responsible for the order cells are presented. This can be done to hide or show cells.
 
 Example:
