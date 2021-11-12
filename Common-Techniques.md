@@ -12,6 +12,8 @@ Examples:
 cells[y][x].data = data
 ```
 
+Used best in: B-Mod
+
 # Dimensional seperation.
 Originated from: GridTab
 
@@ -31,6 +33,8 @@ Note: In the example we are modifying the isolated part, the normal grid will no
 Also note: This technique will also require to somehow make functions work with the dimension and render the dimension where it makes sense.
 GridTab used this technique to **store** the grid to be loaded later when switching inbetween tabs.
 
+Used best in: GridTab
+
 # Aware transformations
 Originated from: I-Mod
 
@@ -45,6 +49,8 @@ if cells[y+1][x].ctype == 40 then
   cells[y][x].ctype = transformationResultID
 end
 ```
+
+Used best in: I-Mod
 
 Note: This example will transform the cell into another cell (just like in I-Mod) if a ghost cell is put behind it.
 
@@ -67,6 +73,8 @@ if cells[y][x].coolData == "Must have red dot" then
 end
 ```
 
+Used best in: ????
+
 # ListOrder manipulation
 Originated from: NO Mod
 
@@ -77,11 +85,15 @@ Example:
 listorder = {1, 13, 27} -- Makes it only show the mover, puller and advancer
 ```
 
+Used best in ????
+
 # Resource Manipulation
 Originated from: Texturer
 
 Modifies the game's resource variables to change what the game thinks it should load.
 This can be done by modifying `tex`, `texsize` and `audiocache` tables.
+
+Used best in: ????
 
 ```lua
 local betterMover = love.graphics.newImage("myMod/betterMover.png")
@@ -111,6 +123,8 @@ if theInformationFromThatCell == 3 then
   DoMover(x, y, direction) -- Act like a normal mover if the information from that cell is 3
 end
 ```
+
+Used best in: B-Mod
 
 # Subtick Modification
 Originated from: BetterChunks
@@ -144,5 +158,6 @@ function UpdateCoolCells()
 end
 ```
 
+Used best in: ????
 
 * NOTE: When we state when they have originated from, we state where they have originated from in CelLuAPI, most of these have, for obvious reasons, been present in the oldest mod that predates CelLuAPI, B-Mod (the non-CelLuAPI version)
