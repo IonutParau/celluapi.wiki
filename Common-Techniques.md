@@ -111,3 +111,38 @@ if theInformationFromThatCell == 3 then
   DoMover(x, y, direction) -- Act like a normal mover if the information from that cell is 3
 end
 ```
+
+# Subtick Modification
+Originated from: ???
+
+**Subtick Manipulation**, as the name emplies, is manipulating the `subtick` variable. This is most of the time done to update your own custom cells ahead of other vanilla cells, as modded cells get updated after all the other cells.
+
+Example:
+```lua
+function DoCoolCell(x, y)
+  -- Update our cool cell
+end
+
+function UpdateCoolCells()
+  -- Loop through every thing in the grid, using chunk system to improve speed, and not caring about rotation
+
+  local x,y = 0,0
+	while y < height do
+		while x < width do
+			if (GetChunk(x,y).hasmodded or {})[coolCellID] then
+				if cells[y][x].ctype == coolCellID then
+          DoCoolCell(x, y)
+        end
+				x = x + 1
+			else
+				x = x + 25
+			end
+		end
+		y = y + 1
+		x = 0
+	end
+end
+```
+
+
+* NOTE: When we state when they have originated from, we state where they have originated from in CelLuAPI, most of these have, for obvious reasons, been present in the oldest mod that predates CelLuAPI, B-Mod (the non-CelLuAPI version)
