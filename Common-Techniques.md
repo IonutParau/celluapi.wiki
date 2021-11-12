@@ -115,7 +115,7 @@ end
 # Subtick Modification
 Originated from: ???
 
-**Subtick Manipulation**, as the name emplies, is manipulating the `subtick` variable. This is most of the time done to update your own custom cells ahead of other vanilla cells, as modded cells get updated after all the other cells.
+**Subtick Manipulation**, as the name emplies, is manipulating the `subticks` variable. This is most of the time done to update your own custom cells ahead of other vanilla cells, as modded cells get updated after all the other cells.
 
 Example:
 ```lua
